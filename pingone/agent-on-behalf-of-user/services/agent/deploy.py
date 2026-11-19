@@ -31,6 +31,8 @@ from config import (
     GC_PROJECT_ID,
     GC_REGION,
     IDP_ISSUER,
+    EXPECTED_AUDIENCE,
+    EXPECTED_SCOPE,
     TOKEN_ENDPOINT,
     TOOL_MCP_URL,
     TOOL_SCOPE,
@@ -156,6 +158,8 @@ def create_engine() -> str:
         "AGENT_CLIENT_SECRET": AGENT_CLIENT_SECRET,
         "TOOL_SCOPE": TOOL_SCOPE,
         "GATEWAY_AUDIENCE": GATEWAY_AUDIENCE,
+        "IDP_REQUIRED_AUDIENCE": EXPECTED_AUDIENCE,
+        "IDP_REQUIRED_SCOPE": EXPECTED_SCOPE,
         # Let the agent's own PingOne token ride on MCP egress through the gateway.
         "GOOGLE_API_PREVENT_AGENT_TOKEN_SHARING_FOR_GCP_SERVICES": "false",
     }
