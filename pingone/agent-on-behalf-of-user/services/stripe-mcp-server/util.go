@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-const ctxKeyCallerEmail = "caller-email"
+type ctxKeyCallerEmail struct{}
 
 // requireEnv returns the value of the given environment variable or fatally exits if unset.
 func requireEnv(key string) string {
@@ -20,6 +20,6 @@ func requireEnv(key string) string {
 // callerEmailFromCtx returns the caller email the middleware put in the request
 // context ("" for tool-discovery requests, which carry no X-User-Email).
 func callerEmailFromCtx(ctx context.Context) string {
-	email, _ := ctx.Value(ctxKeyCallerEmail).(string)
+	email, _ := ctx.Value(ctxKeyCallerEmail{}).(string)
 	return email
 }
